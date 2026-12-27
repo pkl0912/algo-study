@@ -1,0 +1,21 @@
+import java.util.*;
+
+class Solution {
+    public int solution(int[] numbers, int target) {
+        int n = numbers.length;
+        int[][] dp = new int[n+1][2001];
+        int offset = 1000;
+        dp[0][1000] = 1;
+        
+        for(int i = 1; i<=n; i++){
+            int num = numbers[i-1];
+            for(int s = -1000; s<=1000; s++){
+                if(dp[i-1][s+offset]>0){
+                dp[i][s+num+offset]+= dp[i-1][s+offset];
+                dp[i][s-num+offset]+= dp[i-1][s+offset];
+                }
+            }
+        }
+        return dp[n][target+offset];
+    }
+}
